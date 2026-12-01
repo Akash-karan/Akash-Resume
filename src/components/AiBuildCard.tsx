@@ -11,10 +11,12 @@ export type AiBuild = {
   tools: AiBuildTool[];
   /** Repo/demo link. Omit and "View Code" renders as plain text instead of a link. */
   href?: string;
+  /** Live preview link. When set a second "Live Preview" anchor is shown. */
+  liveHref?: string;
 };
 
-const viewCodeClass =
-  "absolute right-[15px] bottom-[21px] font-kalam text-[16px] leading-[26px] text-black/80 underline decoration-solid [text-underline-position:from-font]";
+const linkClass =
+  "font-kalam text-[16px] leading-[26px] text-black/80 underline decoration-solid [text-underline-position:from-font]";
 
 // Figma sizes this note at 340x198 with a -3deg tilt. Widths here are fluid so the
 // card can fill its grid column, and the tape / "View Code" anchor from the right
@@ -58,14 +60,14 @@ export default function AiBuildCard({ build }: { build: AiBuild }) {
 
         {/* Tool tray: sits flush in the note's bottom-left corner and slides in from
             the left on hover, clipped by this container. */}
-        <div className="absolute bottom-0 left-0 flex h-[55px] -translate-x-full items-start gap-[12px] bg-white pt-[10px] pr-[11px] pl-[16px] opacity-0 shadow-[0px_-2px_16px_-4px_rgba(16,24,40,0.08),4px_4px_6px_-2px_rgba(16,24,40,0.03)] transition-[translate,opacity] duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100">
+        <div className="absolute bottom-0 left-0 flex h-[55px] -translate-x-full items-start gap-[10px] bg-white pt-[10px] pr-[10px] pl-[16px] opacity-0 shadow-[0px_-2px_16px_-4px_rgba(16,24,40,0.08),4px_4px_6px_-2px_rgba(16,24,40,0.03)] transition-[translate,opacity] duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100">
           {build.tools.map((tool) => (
             <img
               key={tool.name}
               src={tool.icon}
               alt={tool.name}
               title={tool.name}
-              className="h-[30px] w-[30px] shrink-0"
+              className="h-[30px] w-[30px] shrink-0 object-contain"
             />
           ))}
         </div>
@@ -74,13 +76,20 @@ export default function AiBuildCard({ build }: { build: AiBuild }) {
       {/* bottom-[18px] drops this into the 26px band the body's bottom padding
           reserves, so it shares the copy's line-box phase and its baseline lands on
           a rule. Any change in copy line count shifts it by a whole 26px period. */}
-      {build.href ? (
-        <a href={build.href} target="_blank" rel="noopener noreferrer" className={`${viewCodeClass} transition-colors hover:text-brand`}>
-          View Code
-        </a>
-      ) : (
-        <span className={viewCodeClass}>View Code</span>
-      )}
+      <div className="absolute right-[15px] bottom-[21px] flex items-center gap-[14px]">
+        {build.liveHref && (
+          <a href={build.liveHref} target="_blank" rel="noopener noreferrer" className={`${linkClass} transition-colors hover:text-brand`}>
+            Live Preview
+          </a>
+        )}
+        {build.href ? (
+          <a href={build.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} transition-colors hover:text-brand`}>
+            View Code
+          </a>
+        ) : (
+          <span className={linkClass}>View Code</span>
+        )}
+      </div>
     </div>
   );
 }

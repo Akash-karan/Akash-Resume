@@ -4,6 +4,7 @@ import AiBuildCard, { type AiBuild, type AiBuildTool } from "./AiBuildCard";
 const tools: Record<string, AiBuildTool> = {
   openai: { name: "OpenAI", icon: "/images/ai-builds/tool-openai.svg" },
   cursor: { name: "Cursor", icon: "/images/ai-builds/tool-cursor.svg" },
+  antigravity: { name: "Google Antigravity", icon: "/images/ai-builds/tool-antigravity.png" },
 };
 
 // Add an entry per build; the grid reflows from one to three columns on its own.
@@ -15,6 +16,15 @@ const builds: AiBuild[] = [
       "An automated job-matching agent that filters listings by role, location, and salary, then emails curated matches on a set schedule.",
     tools: [tools.openai, tools.cursor],
     href: "https://github.com/Akash-karan/job-search-agent",
+  },
+  {
+    title: "Rento",
+    icon: "/images/ai-builds/emoji-house.svg",
+    description:
+      "A personal rent ledger dashboard to manage properties, track monthly rent dues, and monitor payment analytics in real time.",
+    tools: [tools.openai, tools.cursor, tools.antigravity],
+    href: "https://github.com/Akash-karan/RentLedger.git",
+    liveHref: "https://rentoforyou.vercel.app",
   },
 ];
 
