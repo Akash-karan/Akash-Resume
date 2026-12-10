@@ -60,17 +60,19 @@ export default function AiBuildCard({ build }: { build: AiBuild }) {
 
         {/* Tool tray: sits flush in the note's bottom-left corner and slides in from
             the left on hover, clipped by this container. */}
-        <div className="absolute bottom-0 left-0 flex h-[55px] -translate-x-full items-start gap-[10px] bg-white pt-[10px] pr-[10px] pl-[16px] opacity-0 shadow-[0px_-2px_16px_-4px_rgba(16,24,40,0.08),4px_4px_6px_-2px_rgba(16,24,40,0.03)] transition-[translate,opacity] duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100">
-          {build.tools.map((tool) => (
-            <img
-              key={tool.name}
-              src={tool.icon}
-              alt={tool.name}
-              title={tool.name}
-              className="h-[30px] w-[30px] shrink-0 object-contain"
-            />
-          ))}
-        </div>
+        {build.tools.length > 0 && (
+          <div className="absolute bottom-0 left-0 flex h-[55px] -translate-x-full items-start gap-[10px] bg-white pt-[10px] pr-[10px] pl-[16px] opacity-0 shadow-[0px_-2px_16px_-4px_rgba(16,24,40,0.08),4px_4px_6px_-2px_rgba(16,24,40,0.03)] transition-[translate,opacity] duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100">
+            {build.tools.map((tool) => (
+              <img
+                key={tool.name}
+                src={tool.icon}
+                alt={tool.name}
+                title={tool.name}
+                className="h-[30px] w-[30px] shrink-0 object-contain"
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* bottom-[18px] drops this into the 26px band the body's bottom padding

@@ -26,6 +26,15 @@ const builds: AiBuild[] = [
     href: "https://github.com/Akash-karan/RentLedger.git",
     liveHref: "https://rentoforyou.vercel.app",
   },
+  {
+    title: "School Visit App",
+    icon: "/images/ai-builds/emoji-school.svg",
+    description:
+      "A school visit management application designed to streamline and simplify the overall workflow of Senior Resource Persons at Madhi Foundation.",
+    tools: [tools.openai, tools.cursor, tools.antigravity],
+    href: "https://github.com/dfkjsdkjfhs/Madhi-school-visit-app",
+    liveHref: "https://madhi-school-visit-app.vercel.app/login?next=%2F",
+  },
 ];
 
 export default function AiBuilds() {

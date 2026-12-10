@@ -182,6 +182,26 @@ const MoreOnBehanceMockup = () => {
   );
 };
 
+// 7. MacBook Pro Mockup (BoldInsights / BoldDesk)
+const MacBookMockup = ({ screen }: { screen: string }) => {
+  return (
+    <div className="relative w-[159.76px] h-[135.561px] transform group-hover:scale-[1.05] transition-transform duration-500 pointer-events-none">
+      <div className="absolute left-0 top-0 w-[159.76px] h-[135.561px] opacity-70">
+        <img alt="" className="absolute inset-0 max-w-none object-cover size-full" src="/images/work/macbook_shadow.png" />
+      </div>
+      <div className="absolute left-[0.23px] right-0 top-0 h-[127.573px]">
+        <img alt="" className="absolute inset-0 max-w-none object-cover size-full" src="/images/work/macbook_main.png" />
+      </div>
+      <div className="absolute left-[2.23px] top-[1.72px] w-[112.263px] h-[92.528px]">
+        <img alt="" className="absolute inset-0 max-w-none object-cover size-full" src={screen} />
+      </div>
+    </div>
+  );
+};
+
+const BoldInsightsMockup = () => <MacBookMockup screen="/images/work/boldinsights_macbook_screen.png" />;
+const BoldDeskMockup = () => <MacBookMockup screen="/images/work/bolddesk_macbook_screen.png" />;
+
 const mockups: Record<string, React.ComponentType> = {
   Streamie: StreamieMockup,
   Mindspace: DuoIPhone17ProSilverMockup,
@@ -189,6 +209,8 @@ const mockups: Record<string, React.ComponentType> = {
   Sportplus: SportplusMockup,
   "Master Menu": MasterMenuMockup,
   "More on Behance": MoreOnBehanceMockup,
+  BoldInsights: BoldInsightsMockup,
+  BoldDesk: BoldDeskMockup,
 };
 
 export default function WorkCard({ project }: WorkCardProps) {

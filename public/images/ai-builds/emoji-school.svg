@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Shadow base -->
+  <ellipse cx="64" cy="120" rx="50" ry="5" fill="#00000012"/>
+  <!-- Side wings -->
+  <rect x="12" y="66" width="30" height="52" rx="3" fill="#FFE0B2" stroke="#E6A14E" stroke-width="2"/>
+  <rect x="86" y="66" width="30" height="52" rx="3" fill="#FFE0B2" stroke="#E6A14E" stroke-width="2"/>
+  <path d="M8 68l20-12 20 12z" fill="#E8532E" stroke="#D84315" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M80 68l20-12 20 12z" fill="#E8532E" stroke="#D84315" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Main building -->
+  <rect x="38" y="52" width="52" height="66" rx="3" fill="#FFCC80" stroke="#E6A14E" stroke-width="2"/>
+  <!-- Roof -->
+  <path d="M32 56L64 30l32 26z" fill="url(#roofShade)" stroke="#D84315" stroke-width="2" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="roofShade" x1="64" y1="30" x2="64" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF7043"/>
+      <stop offset="1" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+  <!-- Flag -->
+  <line x1="64" y1="30" x2="64" y2="8" stroke="#795548" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M65 9h16l-4 5 4 5H65z" fill="#EF5350"/>
+  <!-- Clock -->
+  <circle cx="64" cy="66" r="8" fill="white" stroke="#E6A14E" stroke-width="2"/>
+  <path d="M64 61v5l3.5 2.5" fill="none" stroke="#5D4037" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Door -->
+  <rect x="54" y="92" width="20" height="26" rx="10" fill="#5D4037" stroke="#4E342E" stroke-width="1.5"/>
+  <circle cx="69" cy="106" r="2" fill="#FDD835"/>
+  <!-- Main windows -->
+  <rect x="44" y="80" width="10" height="10" rx="2" fill="#81D4FA" stroke="#4FC3F7" stroke-width="1.5"/>
+  <rect x="74" y="80" width="10" height="10" rx="2" fill="#81D4FA" stroke="#4FC3F7" stroke-width="1.5"/>
+  <!-- Wing windows -->
+  <rect x="19" y="76" width="16" height="12" rx="2" fill="#81D4FA" stroke="#4FC3F7" stroke-width="1.5"/>
+  <rect x="19" y="96" width="16" height="12" rx="2" fill="#81D4FA" stroke="#4FC3F7" stroke-width="1.5"/>
+  <rect x="93" y="76" width="16" height="12" rx="2" fill="#81D4FA" stroke="#4FC3F7" stroke-width="1.5"/>
+  <rect x="93" y="96" width="16" height="12" rx="2" fill="#81D4FA" stroke="#4FC3F7" stroke-width="1.5"/>
+</svg>

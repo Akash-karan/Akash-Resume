@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { gmailComposeHref } from "@/lib/site";
 
 const books = [
@@ -117,9 +119,22 @@ interface DraggablePinProps {
   setPos: (pos: { x: number; y: number }) => void;
   isDragged: boolean;
   setIsDragged: (val: boolean) => void;
+  /** Multiplier on the 15px pin so it covers the same face area on a larger photo. */
+  scale?: number;
+  /** Tap without dragging. */
+  onTap?: () => void;
+  label?: string;
 }
 
-function DraggablePin({ pos, setPos, isDragged, setIsDragged }: DraggablePinProps) {
+function DraggablePin({
+  pos,
+  setPos,
+  isDragged,
+  setIsDragged,
+  scale = 1,
+  onTap,
+  label = "Drag to reveal the face underneath. Press Escape to reset.",
+}: DraggablePinProps) {
   const drag = useRef<{
     pointerId: number;
     startX: number;
@@ -129,17 +144,6 @@ function DraggablePin({ pos, setPos, isDragged, setIsDragged }: DraggablePinProp
     width: number;
     height: number;
   } | null>(null);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setPos(PIN_HOME);
-        setIsDragged(false);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [setPos, setIsDragged]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -189,19 +193,31 @@ function DraggablePin({ pos, setPos, isDragged, setIsDragged }: DraggablePinProp
   return (
     <button
       type="button"
-      aria-label="Drag to reveal the face underneath. Press Escape to reset."
+      aria-label={label}
       title="Drag me"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
-      onClick={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        onTap?.();
+      }}
       className={`absolute z-10 -rotate-[5.77deg] cursor-grab touch-none active:cursor-grabbing focus-visible:outline-none transition-opacity duration-300 ${
         isDragged ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
-      style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+      style={{
+        left: `${pos.x}%`,
+        top: `${pos.y}%`,
+        width: 15 * scale,
+        height: 19.08 * scale,
+      }}
     >
-      <span className="relative block h-[19.08px] w-[15px] drop-shadow-[0px_1px_1.5px_rgba(16,24,40,0.1),0px_1px_1px_rgba(16,24,40,0.06)] transition-transform duration-150 ease-out hover:scale-110 active:scale-105">
+      <span
+        className="relative block h-[19.08px] w-[15px] origin-top-left drop-shadow-[0px_1px_1.5px_rgba(16,24,40,0.1),0px_1px_1px_rgba(16,24,40,0.06)]"
+        style={scale !== 1 ? { transform: `scale(${scale})` } : undefined}
+      >
+      <span className="relative block h-[19.08px] w-[15px] transition-transform duration-150 ease-out hover:scale-110 active:scale-105">
         <img
           src="/images/about/pin-outline.svg"
           alt=""
@@ -215,31 +231,160 @@ function DraggablePin({ pos, setPos, isDragged, setIsDragged }: DraggablePinProp
           className="pointer-events-none absolute left-0 top-[0.35px] h-[19.07px] w-[15.03px] max-w-none"
         />
       </span>
+      </span>
     </button>
+  );
+}
+
+/** Width of the polaroid's photo frame the pin was sized against. */
+const POLAROID_PHOTO_WIDTH = 340;
+/** The lightbox seats the pin 5px (at polaroid scale) above PIN_HOME, as % of frame height. */
+const LIGHTBOX_PIN_LIFT = (5 / (POLAROID_PHOTO_WIDTH * (2603 / 4032))) * 100;
+
+interface PhotoLightboxProps {
+  pinPos: { x: number; y: number };
+  setPinPos: (pos: { x: number; y: number }) => void;
+  isDragged: boolean;
+  setIsDragged: (val: boolean) => void;
+  onClose: () => void;
+}
+
+function PhotoLightbox({ pinPos, setPinPos, isDragged, setIsDragged, onClose }: PhotoLightboxProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [frameWidth, setFrameWidth] = useState(POLAROID_PHOTO_WIDTH);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const observer = new ResizeObserver(([entry]) => setFrameWidth(entry.contentRect.width));
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <motion.div
+      ref={dialogRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label="The Clan Community group photo. Press Escape or click outside to close."
+      className="fixed inset-0 z-[100] flex cursor-zoom-out outline-none flex-col items-center justify-center gap-4 bg-black/80 px-4 py-16 sm:px-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      onClick={onClose}
+    >
+      {/* Same polaroid as the About section, scaled up; the tilt adds ~10% to
+          the rendered height, which the 100dvh budget below accounts for. */}
+      <motion.div
+        className="relative cursor-default"
+        style={{ width: "min(calc(100% - 16px), 1000px, calc((100dvh - 240px) * 1.5))" }}
+        initial={{ scale: 0.94 }}
+        animate={{ scale: 1 }}
+        exit={{ scale: 0.94 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="relative -rotate-6 rounded-[16px] border border-[#eaecf0] bg-white p-[8px] pb-[14px] shadow-[0px_20px_40px_rgba(0,0,0,0.35)] sm:p-[12px] sm:pb-[20px]">
+          <div className="flex flex-col gap-[10px] overflow-hidden rounded-[7.5px] sm:gap-[14px]">
+            <div ref={frameRef} className="relative aspect-[4032/2603] w-full overflow-hidden">
+              <img
+                src="/images/about/clan-photo.jpg"
+                alt="The Clan Community group photo"
+                className="absolute left-0 top-0 h-[116.17%] w-full max-w-none object-cover object-top select-none"
+                draggable={false}
+              />
+              <DraggablePin
+                pos={{ x: pinPos.x, y: pinPos.y - LIGHTBOX_PIN_LIFT }}
+                setPos={(pos) => setPinPos({ x: pos.x, y: pos.y + LIGHTBOX_PIN_LIFT })}
+                isDragged={isDragged}
+                setIsDragged={setIsDragged}
+                scale={frameWidth / POLAROID_PHOTO_WIDTH}
+                onTap={() => setIsDragged(true)}
+                label="Sticker covering Akash. Drag it away or press to remove it."
+              />
+            </div>
+            <p
+              aria-live="polite"
+              className="px-[10px] text-center font-kalam text-[18px] font-bold leading-6 text-black/70 sm:text-[24px] sm:leading-8"
+            >
+              {isDragged ? "here i am 😊" : "Drag the sticker to reveal me"}
+            </p>
+          </div>
+
+          <img
+            src="/images/about/tape.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[10%] top-[-22px] h-[44px] w-[105px] sm:top-[-30px] sm:h-[60px] sm:w-[143px]"
+          />
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
 function ClanPolaroid() {
   const [isDragged, setIsDragged] = useState(false);
   const [pinPos, setPinPos] = useState(PIN_HOME);
+  const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   const resetPin = () => {
     setPinPos(PIN_HOME);
     setIsDragged(false);
   };
 
+  const closeLightbox = () => {
+    setIsOpen(false);
+    resetPin();
+  };
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      setPinPos(PIN_HOME);
+      setIsDragged(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
+
   return (
-    <div 
-      className={`relative ${isDragged ? "cursor-pointer" : ""}`}
-      onClick={() => {
-        if (isDragged) resetPin();
-      }}
-      title={isDragged ? "Click photo to cover face" : undefined}
-    >
+    <div className="relative">
       <div className="relative -rotate-6">
         <div className="relative flex w-[350px] max-w-full items-start rounded-md border border-[#eaecf0] bg-white px-[5px] pt-[5px] pb-[10px] shadow-[0px_1px_2px_rgba(16,24,40,0.06),0px_1px_3px_rgba(16,24,40,0.1)]">
           <div className="relative flex min-w-0 flex-1 flex-col gap-[10px] overflow-hidden rounded-[7.5px]">
-            <div className="relative aspect-[4032/2603] w-full overflow-hidden">
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label="Open the group photo in a larger view"
+              title="Click to enlarge"
+              onClick={() => setIsOpen(true)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setIsOpen(true);
+                }
+              }}
+              className="relative aspect-[4032/2603] w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
               <img
                 src="/images/about/clan-photo.jpg"
                 alt="The Clan Community group photo"
@@ -280,7 +425,7 @@ function ClanPolaroid() {
                      lg:absolute lg:left-[110px] lg:top-[35px] lg:w-[118px] lg:h-[70px] lg:text-[24px] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:flex lg:items-center lg:justify-center lg:rotate-0"
         >
           <div className="rotate-0 lg:rotate-[-6.1deg]">
-            {isDragged ? "here im" : "Spot me in this group"}
+            {isDragged && !isOpen ? "here im" : "Spot me in this group"}
           </div>
         </div>
         <div 
@@ -304,6 +449,22 @@ function ClanPolaroid() {
           </div>
         </div>
       </div>
+
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {isOpen && (
+              <PhotoLightbox
+                pinPos={pinPos}
+                setPinPos={setPinPos}
+                isDragged={isDragged}
+                setIsDragged={setIsDragged}
+                onClose={closeLightbox}
+              />
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </div>
   );
 }

@@ -5,10 +5,10 @@ import WorkCard from "./WorkCard";
 import ProfessionalEmptyState from "./ProfessionalEmptyState";
 
 const ribbonSkills = [
-  { label: "Product thinking", face: "/images/work/ribbon-face-a.svg" },
-  { label: "UX research", face: "/images/work/ribbon-face-a.svg" },
+  { label: "Product Thinking", face: "/images/work/ribbon-face-a.svg" },
+  { label: "UX Research", face: "/images/work/ribbon-face-a.svg" },
   { label: "UI Design", face: "/images/work/ribbon-face-b.svg" },
-  { label: "AI powered design", face: "/images/work/ribbon-face-c.svg" },
+  { label: "AI Powered Design", face: "/images/work/ribbon-face-c.svg" },
 ];
 
 // Built at the exact Figma size and scaled down, so the nested pixel offsets
@@ -36,18 +36,25 @@ function RibbonAvatar({ src }: { src: string }) {
 
 const projects = [
   {
+    title: "BoldDesk",
+    description: "BoldDesk is a modern help desk software that helps support teams manage tickets, automate workflows, and deliver great customer service.",
+    badges: ["Professional", "Web App"],
+    image: "/images/work/bolddesk.png",
+    link: "https://www.bolddesk.com",
+  },
+  {
+    title: "BoldInsights",
+    description: "BoldInsight is an internal BoldDesk tool that summarizes sales ticket conversations.",
+    badges: ["Professional", "Web App"],
+    image: "/images/work/boldinsights.png",
+    link: "https://www.bolddesk.com",
+  },
+  {
     title: "Streamie",
     description: "A streaming app concept with real-time updates, personalized watchlists, and AI recommendations",
     badges: ["Personal", "Web & Mobile", "UI"],
     image: "/images/work/streamie.png",
     link: "https://www.behance.net/gallery/210110441/Streamie-AppStreaming-Platform",
-  },
-  {
-    title: "Mindspace",
-    description: "A mental fitness app concept combining wearable tech and personalized, neuroscience-backed insights to help people build better mental well-being.",
-    badges: ["Personal", "Mobile", "UI"],
-    image: "/images/work/mindspace.png",
-    link: "https://www.behance.net/gallery/201238233/Mindspace-App-UI-Design",
   },
   {
     title: "Wizdom",
@@ -57,18 +64,11 @@ const projects = [
     link: "https://www.behance.net/gallery/202778451/Wizdom-AppRedesign",
   },
   {
-    title: "Master Menu",
-    description: "An app where you find the perfect recipe and get everything you need to buy the ingredients, all in one place",
-    badges: ["Personal", "Mobile", "UX"],
-    image: "/images/work/mastermenu.png",
-    link: "https://www.behance.net/gallery/205479621/MasterMenuFood-AppUX-Case-Study",
-  },
-  {
-    title: "Sportplus",
-    description: "An app concept to join matches, find players nearby, and discover local sports shops to buy equipment online.",
-    badges: ["Personal", "Mobile", "UI&UX"],
-    image: "/images/work/sportplus.png",
-    link: "https://www.behance.net/gallery/200153481/Sportplus-App-UXUI-Case-Study",
+    title: "Mindspace",
+    description: "A mental fitness app concept combining wearable tech and personalized, neuroscience-backed insights to help people build better mental well-being.",
+    badges: ["Personal", "Mobile", "UI"],
+    image: "/images/work/mindspace.png",
+    link: "https://www.behance.net/gallery/201238233/Mindspace-App-UI-Design",
   },
   {
     title: "More on Behance",

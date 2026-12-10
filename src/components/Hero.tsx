@@ -15,7 +15,23 @@ export default function Hero() {
   const screenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // One-time glance on load: hold right, look left, back right, then hand
+    // control to the cursor.
+    // Each step is scheduled when the previous one fires, so a delayed timer
+    // can't shorten the glance.
+    let introDone = false;
+    let timer = setTimeout(() => {
+      setLookLeft(true);
+      timer = setTimeout(() => {
+        setLookLeft(false);
+        timer = setTimeout(() => {
+          introDone = true;
+        }, 500);
+      }, 800);
+    }, 1500);
+
     const handleMouseMove = (e: MouseEvent) => {
+      if (!introDone) return;
       const screenWidth = window.innerWidth;
       // If cursor is on the left 50% of the screen, look left! Otherwise look right.
       if (e.clientX < screenWidth / 2) {
@@ -26,7 +42,10 @@ export default function Hero() {
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
   }, []);
 
   const handleNameClick = () => {
@@ -161,14 +180,21 @@ export default function Hero() {
             />
           </div>
 
-          {/* Portrait Image (Up) */}
+          {/* Portrait Image (Up) — both poses stay mounted so the swap never waits on a fetch */}
           <div className="absolute inset-[-5.03%_-0.03%_-0.06%_1.01%]">
             <Image
-              src={lookLeft ? "/images/v2/up1.svg" : "/images/v2/up.svg"}
-              alt="Portrait of Akash"
+              src="/images/v2/up.svg"
+              alt={lookLeft ? "" : "Portrait of Akash"}
               fill
               priority
-              className="pointer-events-none object-contain"
+              className={`pointer-events-none object-contain ${lookLeft ? "invisible" : ""}`}
+            />
+            <Image
+              src="/images/v2/up1.svg"
+              alt={lookLeft ? "Portrait of Akash" : ""}
+              fill
+              priority
+              className={`pointer-events-none object-contain ${lookLeft ? "" : "invisible"}`}
             />
           </div>
 
