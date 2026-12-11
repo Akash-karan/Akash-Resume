@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import WorkCard from "./WorkCard";
 import ProfessionalEmptyState from "./ProfessionalEmptyState";
+import { projects } from "@/lib/projects";
 
 const ribbonSkills = [
   { label: "Product Thinking", face: "/images/work/ribbon-face-a.svg" },
@@ -33,51 +34,6 @@ function RibbonAvatar({ src }: { src: string }) {
     </div>
   );
 }
-
-const projects = [
-  {
-    title: "BoldDesk",
-    description: "BoldDesk is a modern help desk software that helps support teams manage tickets, automate workflows, and deliver great customer service.",
-    badges: ["Professional", "Web App"],
-    image: "/images/work/bolddesk.png",
-    link: "https://www.bolddesk.com",
-  },
-  {
-    title: "BoldInsights",
-    description: "BoldInsight is an internal BoldDesk tool that summarizes sales ticket conversations.",
-    badges: ["Professional", "Web App"],
-    image: "/images/work/boldinsights.png",
-    link: "https://www.bolddesk.com",
-  },
-  {
-    title: "Streamie",
-    description: "A streaming app concept with real-time updates, personalized watchlists, and AI recommendations",
-    badges: ["Personal", "Web & Mobile", "UI"],
-    image: "/images/work/streamie.png",
-    link: "https://www.behance.net/gallery/210110441/Streamie-AppStreaming-Platform",
-  },
-  {
-    title: "Wizdom",
-    description: "A project focused on improving the app's onboarding experience through thoughtful interface design.",
-    badges: ["Personal", "Mobile", "UI"],
-    image: "/images/work/wizdom.png",
-    link: "https://www.behance.net/gallery/202778451/Wizdom-AppRedesign",
-  },
-  {
-    title: "Mindspace",
-    description: "A mental fitness app concept combining wearable tech and personalized, neuroscience-backed insights to help people build better mental well-being.",
-    badges: ["Personal", "Mobile", "UI"],
-    image: "/images/work/mindspace.png",
-    link: "https://www.behance.net/gallery/201238233/Mindspace-App-UI-Design",
-  },
-  {
-    title: "More on Behance",
-    description: "Explore more of my visual projects and design work on Behance.",
-    badges: ["Personal", "Visual Works"],
-    image: "/images/work/uidesign.png",
-    link: "https://www.behance.net/Akash_UX",
-  },
-];
 
 const tabWidths: Record<string, string> = {
   All: "w-[65px]",
@@ -133,8 +89,8 @@ export default function Work() {
         {/* Project Cards Grid */}
         {filteredProjects.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-[20px] w-full">
-            {filteredProjects.map((project, index) => (
-              <WorkCard key={index} project={project} />
+            {filteredProjects.map((project) => (
+              <WorkCard key={project.slug} project={project} />
             ))}
           </div>
         ) : (

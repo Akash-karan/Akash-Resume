@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { gmailComposeHref, nav, site } from "@/lib/site";
 import { ExternalLinkIcon } from "@/components/icons";
@@ -66,6 +67,17 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const router = useRouter();
+  const onHome = usePathname() === "/";
+
+  // Section links only scroll in place on the homepage; elsewhere they route back to it.
+  const sectionHref = (href: string) => (onHome ? href : href === "#top" ? "/" : `/${href}`);
+  const goToSection = (e: MouseEvent, href: string) => {
+    e.preventDefault();
+    setOpen(false);
+    if (onHome) smoothScrollTo(href);
+    else router.push(sectionHref(href));
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -102,13 +114,9 @@ export default function Nav() {
       <nav className="mx-auto flex h-16 w-full max-w-[1136px] md:max-w-[722px] lg:max-w-[1136px] items-center justify-between rounded-full border border-black bg-white px-4 sm:h-[72px] sm:px-6">
         {/* Logo with smooth hover swap */}
         <a
-          href="#top"
+          href={sectionHref("#top")}
           aria-label="Akash R — home"
-          onClick={(e) => {
-            e.preventDefault();
-            setOpen(false);
-            smoothScrollTo("#top");
-          }}
+          onClick={(e) => goToSection(e, "#top")}
           className="group relative block h-[43.2px] w-[33.6px] shrink-0 sm:h-[55px] sm:w-[43px]"
         >
           <Logo className="h-full w-full" />
@@ -120,11 +128,8 @@ export default function Nav() {
             {nav.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollTo(item.href);
-                  }}
+                  href={sectionHref(item.href)}
+                  onClick={(e) => goToSection(e, item.href)}
                   className="transition-colors hover:text-brand"
                 >
                   {item.label}
@@ -203,12 +208,8 @@ export default function Nav() {
               {nav.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpen(false);
-                      smoothScrollTo(item.href);
-                    }}
+                    href={sectionHref(item.href)}
+                    onClick={(e) => goToSection(e, item.href)}
                     className="block rounded-xl px-3 py-2.5 transition-all duration-200 hover:bg-brand/10 hover:pl-4 hover:text-brand active:bg-brand/10 active:pl-4 active:text-brand"
                   >
                     {item.label}

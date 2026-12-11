@@ -2,15 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-
-interface Project {
-  title: string;
-  description: string;
-  badges: string[];
-  image: string;
-  link: string;
-}
+import type { Project } from "@/lib/projects";
 
 interface WorkCardProps {
   project: Project;
@@ -215,6 +210,8 @@ const mockups: Record<string, React.ComponentType> = {
 
 export default function WorkCard({ project }: WorkCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const router = useRouter();
+  const detailHref = `/work/${project.slug}`;
 
   return (
     <motion.div
@@ -222,9 +219,13 @@ export default function WorkCard({ project }: WorkCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      onMouseEnter={() => setIsHovered(true)}
+      onMouseEnter={() => {
+        setIsHovered(true);
+        router.prefetch(detailHref);
+      }}
       onMouseLeave={() => setIsHovered(false)}
-      className="w-full flex flex-col items-start"
+      onClick={() => router.push(detailHref)}
+      className="w-full flex flex-col items-start cursor-pointer"
     >
       {/* Mobile Card Layout (Figma Node 638:14974) */}
       <div className="sm:hidden flex flex-col w-full rounded-[12px] overflow-hidden border border-[#eaecf0] bg-white shadow-[0px_1px_3px_0px_rgba(16,24,40,0.1),0px_1px_2px_0px_rgba(16,24,40,0.06)]">
@@ -265,16 +266,15 @@ export default function WorkCard({ project }: WorkCardProps) {
           </p>
 
           {/* View Button */}
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={detailHref}
+            onClick={(e) => e.stopPropagation()}
             className="bg-white border border-[#d0d5dd] flex items-center justify-center px-[12px] py-[8px] rounded-full shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] w-full cursor-pointer transition-all duration-300 hover:bg-neutral-50 active:bg-neutral-100 mt-1"
           >
             <span className="font-sans font-black text-[14px] leading-[20px] text-[#344054]">
               View
             </span>
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -290,16 +290,15 @@ export default function WorkCard({ project }: WorkCardProps) {
           <p className="font-sans font-medium text-[16px] leading-[24px] text-[#475467] w-full flex-1">
             {project.description}
           </p>
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={detailHref}
+            onClick={(e) => e.stopPropagation()}
             className="bg-white border border-[#d0d5dd] border-solid flex gap-[4px] items-center justify-center px-[12px] py-[8px] relative rounded-full shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] shrink-0 w-full cursor-pointer transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[3px] hover:shadow-[0px_6px_0px_0px_#000] active:translate-y-0 active:shadow-none hover:bg-neutral-50 active:bg-neutral-100"
           >
             <span className="font-sans font-black leading-[20px] text-[14px] text-[#344054]">
               View
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* Right Column: Badges and Graphics (Tablet: 313px width) */}
@@ -368,16 +367,15 @@ export default function WorkCard({ project }: WorkCardProps) {
           <p className="font-sans font-medium text-[16px] leading-[24px] text-[#475467] w-full flex-1">
             {project.description}
           </p>
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={detailHref}
+            onClick={(e) => e.stopPropagation()}
             className="bg-white border border-[#d0d5dd] border-solid flex gap-[4px] items-center justify-center px-[12px] py-[8px] relative rounded-full shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] shrink-0 w-full cursor-pointer transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[3px] hover:shadow-[0px_6px_0px_0px_#000] active:translate-y-0 active:shadow-none hover:bg-neutral-50 active:bg-neutral-100"
           >
             <span className="font-sans font-black leading-[20px] text-[14px] text-[#344054]">
               View
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* Right Column: Badges and Graphics */}

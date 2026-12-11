@@ -469,14 +469,14 @@ function ClanPolaroid() {
   );
 }
 
-export default function About() {
+export default function About({ label = "About Me", id = "about" }: { label?: string; id?: string }) {
   return (
-    <section id="about" className="relative w-full overflow-x-clip pt-[60px] sm:pt-20 pb-28">
+    <section id={id} className="relative w-full overflow-x-clip pt-[60px] sm:pt-20 pb-28">
       <div className="relative mx-auto w-full max-w-[1136px] px-6 md:max-w-[722px] lg:max-w-[1136px] flex flex-col gap-8 items-start lg:min-h-[415px]">
         {/* Title block */}
         <div className="flex flex-col gap-2">
           <span className="font-sans text-[20px] font-bold leading-[30px] text-brand">
-            About Me
+            {label}
           </span>
           <h2 className="w-full font-sans text-[28px] font-black leading-[36px] tracking-[-0.72px] text-black sm:text-[36px] sm:leading-[44px]">
             I read, cook (with mixed success), and love a good outdoor break.
