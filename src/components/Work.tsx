@@ -62,7 +62,7 @@ export default function Work() {
               Work
             </span>
             <h2 className="text-[28px] sm:text-[36px] font-black text-black leading-[44px] tracking-[-0.72px]">
-              What I've Been Building
+              What I&apos;ve Been Building
             </h2>
           </div>
 

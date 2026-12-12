@@ -1,10 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { gmailComposeHref } from "@/lib/site";
+
+const subscribeNever = () => () => {};
 
 const books = [
   {
@@ -341,9 +349,7 @@ function ClanPolaroid() {
   const [isDragged, setIsDragged] = useState(false);
   const [pinPos, setPinPos] = useState(PIN_HOME);
   const [isOpen, setIsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
 
   const resetPin = () => {
     setPinPos(PIN_HOME);

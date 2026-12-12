@@ -31,7 +31,7 @@ export default function WorkDetail({ project }: { project: Project }) {
       <main className={`relative w-full pt-[80px] sm:pt-[100px] lg:pt-[125px] ${project.aboutLabel ? "" : "pb-20"}`}>
         <div className="relative mx-auto w-full max-w-[1136px] px-6 md:max-w-[722px] lg:max-w-[1136px]">
           <article className="relative flex flex-col gap-6 overflow-hidden rounded-[12px] border border-[#eaecf0] bg-white px-6 py-6 shadow-[0px_1px_3px_0px_rgba(16,24,40,0.1),0px_1px_2px_0px_rgba(16,24,40,0.06)] sm:gap-8 sm:px-10 sm:py-8">
-            <div className="absolute right-[-71.56px] top-[-33.32px] z-10 hidden w-[600.56px] origin-top-left -rotate-6 lg:block">
+            <div className="absolute right-[-110.5px] top-[-96.09px] z-10 hidden w-[639.5px] lg:block">
               <WorkShowcaseCard project={project} />
             </div>
 
@@ -43,7 +43,7 @@ export default function WorkDetail({ project }: { project: Project }) {
               Back
             </Link>
 
-            <div className="mx-auto mt-2 w-full max-w-[600px] -rotate-3 px-1 lg:hidden">
+            <div className="mx-auto w-full max-w-[600px] lg:hidden">
               <WorkShowcaseCard project={project} />
             </div>
 

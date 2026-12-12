@@ -5,21 +5,6 @@ export type DetailSection = {
   compact?: boolean;
 };
 
-/** The screenshot inside the tilted showcase card, cropped the way the design frames it. */
-export type ShowcaseImage = {
-  src: string;
-  /** Width / height of the visible image box. */
-  aspect: number;
-  /** Image size and offset inside the box, as CSS percentages. */
-  crop?: { width: string; height: string; left: string; top: string };
-  /** Small extra tilt applied to the image inside the card, in degrees. */
-  tilt?: number;
-  /** Vertical breathing room around a tilted image, in px. */
-  inset?: number;
-  rounded?: boolean;
-  backdrop?: string;
-};
-
 export type Project = {
   slug: string;
   title: string;
@@ -33,7 +18,8 @@ export type Project = {
   status: string;
   /** Labels under the detail page title. */
   tags: string[];
-  showcase: ShowcaseImage;
+  /** Full tilted showcase card (frame, tape and shadow included), exported from Figma at 2x. */
+  showcase: string;
   sections: DetailSection[];
   /** Heading for an About section shown below the detail card. */
   aboutLabel?: string;
@@ -50,21 +36,22 @@ export const projects: Project[] = [
     link: "https://www.bolddesk.com",
     status: "Present",
     tags: ["Syncfusion Product", "Professional", "Web App"],
-    showcase: { src: "/images/work/detail/bolddesk.png", aspect: 1897 / 872 },
+    showcase: "/images/work/detail/bolddesk-card.png",
     sections: [
       {
-        title: "Know more on the product",
+        title: "AI-Powered Customer Service",
         paragraphs: [
           "BoldDesk is Syncfusion's AI-powered customer service platform — a complete help desk that brings ticketing, live chat, a knowledge base, workflow automation, and reporting together in one place.",
-          "Its AI agents resolve conversations end to end, triage every incoming ticket, and help human agents draft better replies, so support teams can automate the routine and spend their time on the requests that truly need a person.",
+          "Its AI agents resolve conversations now, end to end. They also triage every incoming ticket and help human agents draft better replies, so support teams can automate the routine and spend their time on the requests that truly need a person.",
         ],
       },
       {
         title: "My Contribution",
         compact: true,
         paragraphs: [
-          "Designed end-to-end flows for BoldDesk features — from research and wireframes through high-fidelity UI and developer handoff.",
-          "Collaborated with product managers and engineers to validate designs and refine them against real support workflows.",
+          "Designed end-to-end flows for BoldDesk features — from competitive analysis and wireframes through high-fidelity UI and developer handoff.",
+          "Created high-fidelity UIs built on a structured design system, keeping every screen consistent across the product.",
+          "Collaborated with the team lead and engineers to validate designs and refine them against real support workflows.",
         ],
       },
     ],
@@ -78,16 +65,10 @@ export const projects: Project[] = [
     link: "https://www.bolddesk.com",
     status: "2025",
     tags: ["Syncfusion Internal Product", "Professional", "Web App"],
-    showcase: {
-      src: "/images/work/detail/boldinsights.png",
-      aspect: 590.52 / 278.41,
-      crop: { width: "100%", height: "116.26%", left: "0%", top: "-1.29%" },
-      tilt: -0.5,
-      inset: 2.57,
-    },
+    showcase: "/images/work/detail/boldinsights-card.png",
     sections: [
       {
-        title: "Know more on the product",
+        title: "Sales Conversations at a Glance",
         paragraphs: [
           "BoldInsights is an internal Syncfusion tool built alongside BoldDesk that turns long sales ticket conversations into clear, AI-generated summaries.",
           "Instead of reading through every message in a thread, the sales team can see a customer's request, history, and next steps at a glance — and respond faster with the full context in front of them.",
@@ -97,7 +78,8 @@ export const projects: Project[] = [
         title: "My Contribution",
         compact: true,
         paragraphs: [
-          "Designed end-to-end flows for key BoldInsights features — from research and wireframes through high-fidelity UI and developer handoff.",
+          "Shaped the core BoldInsights experience, taking each key feature from early wireframes to polished, developer-ready screens.",
+          "Used dedicated, structured design components to keep the interface consistent across the product.",
           "Collaborated with fellow designers and engineers to validate designs and refine them against real sales workflows.",
         ],
       },
@@ -111,21 +93,15 @@ export const projects: Project[] = [
     badges: ["Personal", "Web & Mobile", "UI"],
     image: "/images/work/streamie.png",
     link: "https://www.behance.net/gallery/210110441/Streamie-AppStreaming-Platform",
-    status: "2024 (Before AI)",
+    status: "2024",
     tags: ["Personal", "Web & Mobile", "UI"],
-    showcase: {
-      src: "/images/work/detail/streamie.png",
-      aspect: 590.52 / 280.99,
-      crop: { width: "149.67%", height: "172.56%", left: "-24.84%", top: "-32.23%" },
-      rounded: true,
-      backdrop: "#00000099",
-    },
+    showcase: "/images/work/detail/streamie-card.png",
     sections: [
       {
-        title: "Know more on the product",
+        title: "Discovery and Viewing",
         paragraphs: [
-          "Streamie is a personal concept for a streaming platform on web and mobile, shaped by studying how today's leading streaming services handle discovery and viewing.",
-          "It focuses on helping viewers find the right title faster — with real-time updates on new releases, personalized watchlists that stay in sync across devices, and AI-powered recommendations based on what they already love.",
+          "Streamie is a personal concept for a streaming platform on web and mobile, shaped by studying how today's leading streaming services handle discovery and viewing. It focuses on helping viewers find the right title faster.",
+          "It brings real-time updates on new releases, personalized watchlists that stay in sync across devices, and AI-powered recommendations based on what viewers already love.",
           "The goal was simple: cut down the time people spend scrolling and deciding, so more of it goes into actually watching.",
         ],
       },
@@ -148,20 +124,15 @@ export const projects: Project[] = [
     badges: ["Personal", "Mobile", "UI"],
     image: "/images/work/wizdom.png",
     link: "https://www.behance.net/gallery/202778451/Wizdom-AppRedesign",
-    status: "2024 (Before AI)",
+    status: "2024",
     tags: ["Personal", "Mobile", "UI & UX"],
-    showcase: {
-      src: "/images/work/detail/wizdom.png",
-      aspect: 590.52 / 280.89,
-      crop: { width: "100%", height: "128.8%", left: "0%", top: "-23.23%" },
-    },
+    showcase: "/images/work/detail/wizdom-card.png",
     sections: [
       {
-        title: "Know more on the product",
+        title: "Rethinking the Onboarding",
         paragraphs: [
-          "Wizdom is an education app that distils key insights from the best books, courses, and podcasts into 15-minute reads. This personal redesign focused on its onboarding — the very first experience a new user has with the app.",
-          "The original flow didn't clearly communicate the app's value or what to do next, which made it easy for first-time users to drop off before they even got started.",
-          "The redesign introduces clearer steps, focused messaging, and simpler sign-up with Google or email, guiding new users smoothly to their first win.",
+          "Wizdom is an education app that turns the key ideas from the best books, courses, and podcasts into 15-minute reads. This personal redesign focused on its onboarding — the very first experience a new user has with the app.",
+          "The original flow didn't clearly explain the app's value or what to do next, so the redesign introduces clear steps, focused messaging, and a simpler sign-up with Google or email, guiding new users smoothly to their first win.",
         ],
       },
       {
@@ -183,16 +154,12 @@ export const projects: Project[] = [
     badges: ["Personal", "Mobile", "UI"],
     image: "/images/work/mindspace.png",
     link: "https://www.behance.net/gallery/201238233/Mindspace-App-UI-Design",
-    status: "2024 (Before AI)",
+    status: "2024",
     tags: ["Personal", "Mobile", "UI"],
-    showcase: {
-      src: "/images/work/detail/mindspace.png",
-      aspect: 590.52 / 281.36,
-      crop: { width: "100%", height: "128.96%", left: "0%", top: "-28.96%" },
-    },
+    showcase: "/images/work/detail/mindspace-card.png",
     sections: [
       {
-        title: "Know more on the product",
+        title: "Designing for Mental Well-being",
         paragraphs: [
           "Mindspace is a concept mental fitness app that pairs with a smartwatch to help people build calmer, healthier daily habits. I created it as a personal project to sharpen my UI skills early in my Figma journey.",
           "It covers the essential screens a wellness app needs — connecting a wearable device, a guided meditation session with a timer, and a results screen that reflects on each session.",
@@ -219,16 +186,12 @@ export const projects: Project[] = [
     status: "Since college days",
     tags: ["Personal", "Visual and other works"],
     aboutLabel: "Know Me Beyond Design",
-    showcase: {
-      src: "/images/work/detail/more-on-behance.png",
-      aspect: 590.52 / 280.85,
-      crop: { width: "100%", height: "128.91%", left: "0%", top: "-6.32%" },
-    },
+    showcase: "/images/work/detail/more-on-behance-card.png",
     sections: [
       {
         title: "Not every project fits a full case study",
         paragraphs: [
-          "Some of my favourite work lives outside full case studies — visual explorations, quick concepts, UI experiments, and illustrations. My Behance collection brings them together alongside the case studies here, from my college days to now.",
+          "Beyond the case studies here, my Behance profile gathers the visual explorations, quick concepts, UI experiments, and illustrations I've created from my college days to now.",
         ],
       },
     ],

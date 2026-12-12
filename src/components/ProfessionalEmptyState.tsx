@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import { subscribeToUpdates } from "@/lib/actions";
 import { subscribeInitialState, type SubscribeState } from "@/lib/newsletter";
 
@@ -59,10 +59,12 @@ function NewsletterCard() {
   // React resets the form once the action settles, which would also wipe a
   // rejected address, so the field is controlled and only cleared on success.
   const [email, setEmail] = useState("");
+  const [handledState, setHandledState] = useState(state);
 
-  useEffect(() => {
+  if (state !== handledState) {
+    setHandledState(state);
     if (state.status === "success") setEmail("");
-  }, [state]);
+  }
 
   return (
     <div className="flex w-full max-w-[558px] flex-col gap-[12px] rounded-[12px] border border-solid border-[#eaecf0] bg-white px-[32px] py-[24px] shadow-[0px_1px_3px_0px_rgba(16,24,40,0.1),0px_1px_2px_0px_rgba(16,24,40,0.06)]">
