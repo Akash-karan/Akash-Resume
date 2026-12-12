@@ -177,7 +177,7 @@ const MoreOnBehanceMockup = () => {
   );
 };
 
-// 7. MacBook Pro Mockup (BoldInsights / BoldDesk)
+// 7. MacBook Pro Mockup (Bold Insights / Bold Desk)
 const MacBookMockup = ({ screen }: { screen: string }) => {
   return (
     <div className="relative w-[159.76px] h-[135.561px] transform group-hover:scale-[1.05] transition-transform duration-500 pointer-events-none">
@@ -204,8 +204,8 @@ const mockups: Record<string, React.ComponentType> = {
   Sportplus: SportplusMockup,
   "Master Menu": MasterMenuMockup,
   "More on Behance": MoreOnBehanceMockup,
-  BoldInsights: BoldInsightsMockup,
-  BoldDesk: BoldDeskMockup,
+  "Bold Insights": BoldInsightsMockup,
+  "Bold Desk": BoldDeskMockup,
 };
 
 export default function WorkCard({ project }: WorkCardProps) {

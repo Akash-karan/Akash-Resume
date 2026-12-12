@@ -28,9 +28,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "bolddesk",
-    title: "BoldDesk",
+    title: "Bold Desk",
     description:
-      "BoldDesk is a modern help desk software that helps support teams manage tickets, automate workflows, and deliver great customer service.",
+      "Bold Desk is a modern help desk software that helps support teams manage tickets, automate workflows, and deliver great customer service.",
     badges: ["Professional", "Web App"],
     image: "/images/work/bolddesk.png",
     link: "https://www.bolddesk.com",
@@ -41,7 +41,7 @@ export const projects: Project[] = [
       {
         title: "AI-Powered Customer Service",
         paragraphs: [
-          "BoldDesk is Syncfusion's AI-powered customer service platform — a complete help desk that brings ticketing, live chat, a knowledge base, workflow automation, and reporting together in one place.",
+          "Bold Desk is Syncfusion's AI-powered customer service platform — a complete help desk that brings ticketing, live chat, a knowledge base, workflow automation, and reporting together in one place.",
           "Its AI agents resolve conversations now, end to end. They also triage every incoming ticket and help human agents draft better replies, so support teams can automate the routine and spend their time on the requests that truly need a person.",
         ],
       },
@@ -49,7 +49,7 @@ export const projects: Project[] = [
         title: "My Contribution",
         compact: true,
         paragraphs: [
-          "Designed end-to-end flows for BoldDesk features — from competitive analysis and wireframes through high-fidelity UI and developer handoff.",
+          "Designed end-to-end flows for Bold Desk features — from competitive analysis and wireframes through high-fidelity UI and developer handoff.",
           "Created high-fidelity UIs built on a structured design system, keeping every screen consistent across the product.",
           "Collaborated with the team lead and engineers to validate designs and refine them against real support workflows.",
         ],
@@ -58,11 +58,11 @@ export const projects: Project[] = [
   },
   {
     slug: "boldinsights",
-    title: "BoldInsights",
-    description: "BoldInsight is an internal BoldDesk tool that summarizes sales ticket conversations.",
+    title: "Bold Insights",
+    description: "Bold Insights is an internal Bold Desk tool that summarizes sales ticket conversations.",
     badges: ["Professional", "Web App"],
     image: "/images/work/boldinsights.png",
-    link: "https://www.bolddesk.com",
+    link: "https://boldinsights.syncfusion.com/",
     status: "2025",
     tags: ["Syncfusion Internal Product", "Professional", "Web App"],
     showcase: "/images/work/detail/boldinsights-card.png",
@@ -70,7 +70,7 @@ export const projects: Project[] = [
       {
         title: "Sales Conversations at a Glance",
         paragraphs: [
-          "BoldInsights is an internal Syncfusion tool built alongside BoldDesk that turns long sales ticket conversations into clear, AI-generated summaries.",
+          "Bold Insights is an internal Syncfusion tool built alongside Bold Desk that turns long sales ticket conversations into clear, AI-generated summaries.",
           "Instead of reading through every message in a thread, the sales team can see a customer's request, history, and next steps at a glance — and respond faster with the full context in front of them.",
         ],
       },
@@ -78,7 +78,7 @@ export const projects: Project[] = [
         title: "My Contribution",
         compact: true,
         paragraphs: [
-          "Shaped the core BoldInsights experience, taking each key feature from early wireframes to polished, developer-ready screens.",
+          "Shaped the core Bold Insights experience, taking each key feature from early wireframes to polished, developer-ready screens.",
           "Used dedicated, structured design components to keep the interface consistent across the product.",
           "Collaborated with fellow designers and engineers to validate designs and refine them against real sales workflows.",
         ],
