@@ -456,6 +456,27 @@ function ClanPolaroid() {
         </div>
       </div>
 
+      <div className="pointer-events-none absolute right-[calc(100%_-_min(100%,350px))] top-full mt-3 h-[79.3px] w-[168.4px] sm:hidden">
+        <div className="absolute left-0 top-0 flex size-[50.4px] items-center justify-center">
+          <div className="relative size-[50px] flex-none -rotate-[90.47deg] overflow-clip">
+            <div className="absolute inset-[8.19%_13.23%_8.26%_13.23%]">
+              <Image
+                src="/images/v2/group.svg"
+                alt=""
+                width={50}
+                height={50}
+                className="absolute inset-0 block size-full max-w-none"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="absolute left-[109.59px] top-[44.51px] flex h-[69.58px] w-[117.57px] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+          <p className="w-[112px] flex-none -rotate-[6.1deg] text-center font-kalam text-[24px] leading-[1.2] tracking-[-0.48px] text-black/70">
+            {isDragged && !isOpen ? "here im" : "Spot me in this group"}
+          </p>
+        </div>
+      </div>
+
       {mounted &&
         createPortal(
           <AnimatePresence>
