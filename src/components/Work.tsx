@@ -104,9 +104,14 @@ export default function Work() {
       <div className="relative w-full mt-[156px] h-[340px] sm:h-[430px] md:h-[512px] overflow-hidden select-none">
 
         {/* Section Title — sits on the section's top edge in the design */}
-        <h3 className="absolute inset-x-0 top-0 px-6 text-center font-sans font-black text-[28px] sm:text-[36px] leading-[44px] tracking-[-0.72px] text-black">
-          Things That Work for Me
-        </h3>
+        <div className="absolute inset-x-0 top-0 flex flex-col items-center gap-2 px-6 text-center">
+          <span className="text-[14px] font-black text-[#dc6803] uppercase tracking-wider">
+            Skill
+          </span>
+          <h3 className="font-sans font-black text-[28px] sm:text-[36px] leading-[44px] tracking-[-0.72px] text-black">
+            Things That Work for Me
+          </h3>
+        </div>
 
         {/* Ribbon 1: Teaming Up With You As Well!! */}
         <div className="absolute inset-x-0 top-[calc(52%+10px)] z-10 flex -translate-y-1/2 justify-center">

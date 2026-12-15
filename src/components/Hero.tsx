@@ -28,7 +28,7 @@ export default function Hero() {
           introDone = true;
         }, 500);
       }, 800);
-    }, 1500);
+    }, 1000);
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!introDone) return;
